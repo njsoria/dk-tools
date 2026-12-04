@@ -721,7 +721,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
   })
 }
 
-for (const surface of ['terminal', 'desktop'] as const) {
+for (const surface of ['terminal', 'vscode'] as const) {
   test(`clicking the router's line under the prompt opens its pane, and again closes it (${surface})`, async ($, on) => {
     world(on, { answers: jev('build', 0.9, 1.2) })
     const opened: string[] = []
@@ -755,7 +755,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
   })
 }
 
-for (const surface of ['terminal', 'desktop'] as const) {
+for (const surface of ['terminal', 'vscode'] as const) {
   test(`the line under the prompt follows each new route (${surface})`, async ($, on) => {
     const { answering } = world(on, { answers: jev('build', 0.9, 1.2) })
     on('ui.render', { component: 'PromptHint' }, ($, e) => $.ui.resolve(e).Text({ dimColor: true, children: e.props.hint }))
@@ -811,6 +811,20 @@ test("the terminal's mode labels are left to the engine, since its hint line sho
   })
   expect(await footer.find({ key: 'router-line' })).toBeUndefined()
   expect(await footer.find({ text: 'focus' })).toBeDefined()
+})
+
+test('the desktop shows the route once: beside the mode labels, not again on the line under the prompt', async ($, on) => {
+  world(on, { answers: jev('build', 0.9, 1.2) })
+  on('ui.render', { component: 'PromptHint' }, ($, e) => $.ui.resolve(e).Text({ dimColor: true, children: e.props.hint }))
+  await ask($, 'add a --json flag')
+  const hint = await $.ui.mount({
+    plugin: 'kore-model-router',
+    surface: 'desktop',
+    component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' },
+  })
+  expect(await hint.find({ key: 'router-line' })).toBeUndefined()
+  expect(await hint.find({ text: '? for shortcuts' })).toBeDefined()
 })
 
 test('/router open opens the pane, as /router pane does', async ($, on) => {
