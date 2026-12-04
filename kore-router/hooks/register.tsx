@@ -407,9 +407,12 @@ export const register: Register = (on, options) => {
     )
   })
 
-  // The terminal's line under the prompt leads with the router's route, as a
-  // button that opens the pane, and keeps the engine's own hints after it.
+  // The line under the prompt leads with the router's route, as a button that
+  // opens the pane, and keeps the engine's own hints after it. The desktop app
+  // draws this line too now, but there the route already sits beside the mode
+  // labels (below), so it is left out here to show only once.
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
+    if (e.surface === 'desktop') return next(e)
     const line = await read($, hint)
     if (line === null) return next(e)
     const { Box, Button } = $.ui.resolve(e)
@@ -422,11 +425,11 @@ export const register: Register = (on, options) => {
     )
   })
 
-  // The desktop app never asks for the hint line. Under its input bar it draws
-  // the session's mode labels, so there the route is the same button beside
-  // them. The terminal's mode labels are left alone: its hint line has it.
+  // Under its input bar the desktop app draws the session's mode labels beside
+  // the model picker, so there the route is the same button beside them. Every
+  // other surface shows it on the line under the prompt instead.
   on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
-    if (e.surface === 'terminal') return next(e)
+    if (e.surface !== 'desktop') return next(e)
     const line = await read($, hint)
     if (line === null) return next(e)
     const { Box, Button } = $.ui.resolve(e)

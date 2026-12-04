@@ -262,9 +262,10 @@ selected, the message count and how long routing took. **Open all** and
 
 The route in force shows under the prompt (`router: sonnet · medium`, with the
 reason when a guard changed it). In the CLI it leads the hint line under the
-prompt. The desktop app doesn't draw that hint line, so there the route sits in
-the footer under the input bar, beside the session's mode labels; a long one is
-cut short, with the rest in its tooltip. Click it in either to open the pane,
+prompt. In the desktop app it sits in the footer under the input bar, beside
+the model picker and the session's mode labels, and only there: the desktop
+app now draws the hint line too, and the router leaves it out of that line so
+the route shows once. A long one is cut short, with the rest in its tooltip. Click it in either to open the pane,
 and again to close it, or run `/router pane`. Other surfaces don't show it yet.
 
 ## Commands
